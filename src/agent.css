@@ -1,0 +1,220 @@
+.tool {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 14px;
+}
+.tool input {
+  margin: 0;
+}
+.tool span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.tool:has([value="draft"]) span {
+  color: #974611;
+  background: #fff3da;
+  padding: 2px 9px;
+  border-radius: 8px;
+}
+#count,
+#score {
+  color: var(--accent);
+  font-size: 13px;
+}
+#score {
+  float: right;
+}
+.ticket {
+  display: flex;
+  gap: 14px;
+  align-items: end;
+}
+.ticket label {
+  flex: 1;
+  min-width: 0;
+  color: #dee4ff;
+}
+.ticket select {
+  border: 1px solid #626f9d;
+  color: white;
+  background: #313c70;
+  height: 45px;
+}
+.ticket .primary {
+  background: #c9f896;
+  color: #20332c;
+  padding-inline: 23px;
+}
+.icon {
+  background: #ffffff18;
+  color: #c9f896;
+  font-size: 32px;
+  line-height: 1.4;
+  border-radius: 12px;
+  width: 46px;
+  text-align: center;
+}
+.dark p {
+  font-size: 14px;
+  color: #d2dbfe;
+}
+.event summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+  font-weight: 500;
+  list-style: none;
+  padding: 12px 3px;
+}
+.event summary:hover strong {
+  color: var(--accent);
+}
+.event summary b {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 12px;
+}
+.event summary div {
+  flex: 1;
+}
+.event summary small {
+  margin-top: 3px;
+}
+.event code {
+  font-size: 13px;
+  color: var(--muted);
+}
+.event em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--cool);
+  min-width: 60px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.event summary:after {
+  content: "⌄";
+  color: var(--muted);
+}
+.event[open] summary:after {
+  content: "⌃";
+}
+.event + .event {
+  border-top: 1px solid var(--line);
+}
+.event:last-child {
+  animation: in 0.26s ease-out;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.probs {
+  background: var(--paper);
+  padding: 14px;
+  border-radius: 12px;
+}
+.probs div,
+.case {
+  display: grid;
+  grid-template-columns: 1fr 1fr 68px;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  margin-top: 8px;
+}
+meter {
+  width: 100%;
+}
+#output {
+  background: var(--paper);
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+#output.approval {
+  background: #fff6e5;
+  border: 1px solid #f4deb4;
+}
+#output.approval p {
+  color: #704006;
+}
+#output.done {
+  background: #e0f7ee;
+}
+#output .actions {
+  margin-top: 12px;
+}
+.case {
+  grid-template-columns: 74px 1fr 1fr;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.saved,
+#suite {
+  display: block;
+  margin: 10px 0;
+}
+@media (max-width: 1000px) {
+  .icon,
+  .event code {
+    display: none;
+  }
+}
+@media (max-width: 530px) {
+  .event summary {
+    gap: 7px;
+  }
+  .event em {
+    min-width: auto;
+    font-size: 12px;
+  }
+  .event summary small {
+    font-size: 11px;
+  }
+  .ticket {
+    gap: 7px;
+  }
+  .ticket .primary {
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+  .ticket select {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .case {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .dark .between {
+    gap: 10px;
+  }
+  .metric b {
+    font-size: 18px;
+  }
+}
+
+.event summary small {
+  display: block;
+}
+.event summary strong {
+  overflow-wrap: anywhere;
+}
+#info {
+  overflow-wrap: anywhere;
+}
